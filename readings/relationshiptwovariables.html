@@ -1,0 +1,1316 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Relationship Between Two Variables</title>
+
+<style>
+
+/* =========================
+   BASE
+========================= */
+
+body{
+    margin:0;
+    font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+    background:#f4f6f9;
+    color:#222222;
+}
+
+.container{
+    max-width:1000px;
+    margin:auto;
+    padding:50px 20px;
+}
+
+
+/* =========================
+   LEARNING OBJECTIVES
+========================= */
+
+.learning-objectives{
+    background:#e8f4fc;
+    border-left:5px solid #084f8c;
+    padding:16px 20px;
+    border-radius:8px;
+    margin:20px 0;
+}
+
+.learning-objectives strong{
+    color:#0e68b3;
+}
+
+
+/* =========================
+   BLUE TEXT
+========================= */
+
+.blue-heading{
+    color:#0e68b3;
+}
+
+
+/* =========================
+   PAGE TITLE
+========================= */
+
+h1{
+    text-align:left;
+    color:#666666;
+    font-size:2.75rem;
+    font-weight:200;
+    letter-spacing:.08em;
+    margin-bottom:10px;
+}
+
+.subtitle{
+    text-align:center;
+    color:#6b7280;
+    text-transform:uppercase;
+    letter-spacing:.15em;
+    margin-bottom:40px;
+    font-size:.95rem;
+}
+
+
+/* =========================
+   CARD HEADINGS
+========================= */
+
+h2{
+    color:#0e68b3;
+    position:relative;
+    font-weight:500;
+    display:inline-block;
+    margin-top:0;
+    margin-bottom:22px;
+    padding-bottom:6px;
+}
+
+
+/* =========================
+   SUBHEADINGS
+========================= */
+
+h3{
+    color:#0e68b3;
+    font-weight:500;
+    margin-top:28px;
+    margin-bottom:12px;
+}
+
+
+/* =========================
+   BODY TEXT
+========================= */
+
+p{
+    line-height:1.8;
+}
+
+
+/* =========================
+   CARDS
+========================= */
+
+.card{
+    background:white;
+    border-radius:16px;
+    padding:30px;
+    margin-bottom:25px;
+    border:1px solid #d9e2ec;
+
+    box-shadow:
+        0 3px 10px rgba(0,0,0,.05);
+
+    animation:fadeUp .6s ease forwards;
+    transition:all .25s ease;
+}
+
+.card:hover{
+    transform:translateY(-4px);
+
+    box-shadow:
+        0 10px 25px rgba(14,104,179,.15);
+}
+
+
+/* =========================
+   CALLOUTS
+========================= */
+
+.highlight{
+    background:#ffffff;
+    border-left:3px solid #0e68b3;
+    padding:14px 18px;
+    border-radius:0;
+    margin:20px 0;
+}
+
+
+/* =========================
+   BUTTONS
+========================= */
+
+.button{
+    display:inline-block;
+    background:linear-gradient(135deg,#0e68b3,#1c84d8);
+    color:#ffffff;
+    text-decoration:none;
+    font-weight:600;
+    padding:14px 32px;
+    border-radius:9999px;
+    box-shadow:0 8px 20px rgba(14,104,179,.20);
+    transition:all .25s ease;
+}
+
+.button:hover{
+    transform:translateY(-3px);
+    box-shadow:0 12px 25px rgba(14,104,179,.30);
+    background:linear-gradient(135deg,#095491,#0e68b3);
+}
+
+
+/* =========================
+   LISTS
+========================= */
+
+ul{
+    padding-left:25px;
+}
+
+ol{
+    padding-left:25px;
+}
+
+li{
+    margin-bottom:8px;
+}
+
+
+/* =========================
+   TABLES
+========================= */
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:20px;
+    background:white;
+    overflow:hidden;
+    border-radius:10px;
+}
+
+th{
+    background:#0e68b3;
+    color:white;
+    text-align:left;
+    padding:14px;
+}
+
+td{
+    padding:14px;
+    border-bottom:1px solid #e5e7eb;
+    vertical-align:top;
+}
+
+tr:nth-child(even){
+    background:#f8fafc;
+}
+
+tr:hover{
+    background:#edf6ff;
+}
+
+
+/* =========================
+   SCATTERPLOTS
+========================= */
+
+.scatterplot{
+    text-align:center;
+    margin:25px 0;
+}
+
+.scatterplot img{
+    max-width:100%;
+    height:auto;
+    display:block;
+    margin:0 auto;
+    border-radius:8px;
+}
+
+.scatterplot-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:25px;
+    margin:25px 0;
+}
+
+.scatterplot-grid .scatterplot{
+    margin:0;
+}
+
+
+/* =========================
+   OUTLIER EXAMPLES
+========================= */
+
+.outlier-grid{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:25px;
+    margin:25px 0;
+}
+
+.outlier-example{
+    text-align:center;
+}
+
+.outlier-example h3{
+    margin-top:0;
+}
+
+.outlier-example img{
+    width:100%;
+    height:auto;
+    display:block;
+    margin:20px auto 0;
+    border-radius:8px;
+}
+
+
+/* =========================
+   HORIZONTAL RULE
+========================= */
+
+hr{
+    border:none;
+    height:1px;
+    background:#d6e4f0;
+    margin:30px 0;
+}
+
+
+/* =========================
+   ANIMATION
+========================= */
+
+@keyframes fadeUp{
+
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width:768px){
+
+    h1{
+        font-size:2rem;
+    }
+
+    .card{
+        padding:20px;
+    }
+
+    th,
+    td{
+        padding:10px;
+        font-size:.95rem;
+    }
+
+    .scatterplot-grid,
+    .outlier-grid{
+        grid-template-columns:1fr;
+    }
+
+}
+
+
+.assumptions-list {
+    padding-left: 25px;
+}
+
+.assumptions-list > li {
+    padding-left: 8px;
+    margin-bottom: 24px;
+}
+
+.assumptions-list h4 {
+    color: #174a73;
+    margin-bottom: 8px;
+}
+
+.assumptions-list p {
+    margin: 6px 0 10px;
+    line-height: 1.6;
+}
+
+.sub-assumptions {
+    margin: 12px 0 12px 18px;
+    padding-left: 16px;
+    border-left: 3px solid #dceaf5;
+}
+
+.highlight {
+    background: #f4f9fe;
+    border-left: 4px solid #e67e22;
+    border-radius: 6px;
+    padding: 18px 22px;
+    margin-top: 24px;
+}
+
+.highlight h4 {
+    color: #174a73;
+    margin-top: 0;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<main class="container">
+
+<h1>Testing the Relationship Between Two Variables</h1>
+
+<p class="subtitle">
+Pearson Correlation • Spearman Correlation • Chi-Square Test of Independence
+</p>
+
+
+<!-- =========================
+     RESEARCH DESIGN
+========================= -->
+
+<section class="card">
+
+<h2>Research Design</h2>
+
+<p>
+Pearson correlation, Spearman correlation, and the Chi-Square Test
+of Independence are commonly used with
+<strong>observational/correlational research designs</strong>.
+</p>
+
+<p>
+In an observational/correlational research design, we measure
+what is naturally occurring without manipulating variables,
+creating experimental groups, or randomly assigning participants
+to groups.
+</p>
+
+<p>
+An observational/correlational research design does not
+typically distinguish between a true independent variable
+and a dependent variable in the experimental sense.
+Instead, we refer to the variables as
+<strong>Variable 1</strong> and <strong>Variable 2</strong>.
+</p>
+
+<p>
+The goal is to determine whether two variables are related
+or associated.
+</p>
+
+<ul>
+
+<li>
+<strong>Continuous variables:</strong>
+We examine whether the variables are related.
+</li>
+
+<li>
+<strong>Categorical variables:</strong>
+We examine whether the variables are associated.
+</li>
+
+</ul>
+
+<div class="highlight">
+
+<strong>Important:</strong>
+
+<p>
+An observational/correlational research design and its
+associated inferential tests cannot, by themselves,
+demonstrate that one variable causes changes in another.
+Establishing causation requires a research design that
+can adequately address alternative explanations.
+</p>
+
+</div>
+
+<h3>Statistical Tests Covered</h3>
+
+<ol>
+<li>Pearson Correlation</li>
+<li>Spearman Correlation</li>
+<li>Chi-Square Test of Independence</li>
+</ol>
+
+</section>
+
+
+<!-- =========================
+     TEST SELECTION
+========================= -->
+
+<section class="card">
+
+<h2>Choosing the Appropriate Test</h2>
+
+<p>
+The statistical test you select depends primarily on
+the types of variables you are examining and whether
+the assumptions of the test are satisfied.
+</p>
+
+<table>
+
+<thead>
+<tr>
+<th scope="col">Statistical Test</th>
+<th scope="col">Variable Types</th>
+<th scope="col">Purpose</th>
+<th scope="col">Effect Size</th>
+</tr>
+</thead>
+
+<tbody>
+
+<tr>
+<td><strong>Pearson Correlation</strong></td>
+<td>Two continuous variables</td>
+<td>Examines a linear relationship</td>
+<td><em>r</em></td>
+</tr>
+
+<tr>
+<td><strong>Spearman Correlation</strong></td>
+<td>Two ordinal or ranked variables, or continuous variables analyzed using ranks</td>
+<td>Examines a monotonic relationship</td>
+<td><em>ρ</em> (rho)</td>
+</tr>
+
+<tr>
+<td><strong>Chi-Square Test of Independence</strong></td>
+<td>Two categorical variables</td>
+<td>Examines an association</td>
+<td>Cramér's V</td>
+</tr>
+
+</tbody>
+
+</table>
+
+</section>
+
+
+<!-- =========================
+     CORRELATIONS
+========================= -->
+
+<section class="card">
+
+<h2>Pearson &amp; Spearman Correlations</h2>
+
+<p>
+A correlation allows you to determine whether there is
+a relationship between two variables.
+</p>
+
+<p>
+Pearson correlation is used to examine
+<strong>linear relationships</strong> between continuous variables.
+Spearman correlation is used to examine
+<strong>monotonic relationships</strong> using ranked values.
+</p>
+
+<p>
+A monotonic relationship means that as one variable increases,
+the other variable generally increases or generally decreases,
+although the relationship does not need to follow a straight line.
+</p>
+
+
+<h3>Research Questions &amp; Hypotheses</h3>
+
+<table>
+
+<thead>
+
+<tr>
+<th scope="col">Component</th>
+<th scope="col">General Structure</th>
+<th scope="col">Example</th>
+</tr>
+
+</thead>
+
+<tbody>
+
+<tr>
+
+<td><strong>Research Question</strong></td>
+
+<td>
+Is there a relationship between Variable 1 and Variable 2?
+</td>
+
+<td>
+Is there a relationship between income and age (years)?
+</td>
+
+</tr>
+
+<tr>
+
+<td><strong>Null Hypothesis</strong></td>
+
+<td>
+There is no relationship between Variable 1 and Variable 2.
+</td>
+
+<td>
+There is no relationship between income and age (years).
+</td>
+
+</tr>
+
+<tr>
+
+<td><strong>Alternative Hypothesis</strong></td>
+
+<td>
+There is a relationship between Variable 1 and Variable 2.
+</td>
+
+<td>
+There is a relationship between income and age (years).
+</td>
+
+</tr>
+
+</tbody>
+
+</table>
+
+</section>
+
+
+<!-- =========================
+     PEARSON ASSUMPTIONS
+========================= -->
+
+<section class="card">
+
+<h2>Pearson Correlation Assumptions</h2>
+
+<p>
+If you have two continuous variables, Pearson correlation
+is generally the default correlation test when the
+research question concerns a linear relationship.
+</p>
+
+<p>
+Pearson correlation is often preferred when its assumptions
+are reasonably satisfied because it directly measures
+the strength of a linear relationship.
+</p>
+
+<p>
+However, your data should meet the assumptions listed below.
+If the assumptions are not satisfied, Spearman correlation
+may be an appropriate alternative, depending on the
+research question and the pattern of the relationship.
+</p>
+
+
+
+<ol class="assumptions-list">
+
+<li>
+
+<h4>Independence of Observations</h4>
+
+<p>
+Each participant should contribute one independent pair
+of observations.
+</p>
+
+<p>
+<strong>How to check:</strong> Review the research design.
+</p>
+
+</li>
+
+<li>
+
+<h4>Variable Type</h4>
+
+<p>
+Both variables should be continuous.
+</p>
+
+<p>
+<strong>How to check:</strong> Examine the level of measurement
+and how the data are stored.
+</p>
+
+</li>
+
+<li>
+
+<h4>Normality</h4>
+
+<p>
+For the usual Pearson correlation significance test,
+bivariate normality is an important assumption,
+particularly in smaller samples.
+</p>
+
+<div class="sub-assumptions">
+
+<p><strong>a. Individual Normality</strong></p>
+
+<p>
+Examine histograms and Shapiro-Wilk tests for each variable.
+These are useful preliminary checks, but individual normality
+does not guarantee bivariate normality.
+</p>
+
+<p><strong>b. Bivariate Normality</strong></p>
+
+<p>
+Examine the scatterplot for a roughly elliptical pattern
+without substantial departures from the expected distribution.
+A scatterplot is a useful diagnostic but cannot establish
+bivariate normality on its own.
+</p>
+
+</div>
+
+</li>
+
+<li>
+
+<h4>Linearity</h4>
+
+<p>
+The relationship between the variables should be
+approximately linear.
+</p>
+
+<p>
+<strong>How to check:</strong> Examine the scatterplot.
+</p>
+
+</li>
+
+<li>
+
+<h4>Outliers</h4>
+
+<p>
+Extreme values can substantially influence
+Pearson's correlation coefficient.
+</p>
+
+<p>
+<strong>How to check:</strong> Examine boxplots and scatterplots.
+</p>
+
+</li>
+
+</ol>
+
+<div class="highlight">
+
+<h4>When Should You Consider Spearman Correlation?</h4>
+
+<p>
+Spearman correlation may be appropriate when the variables
+are ordinal, when extreme values make Pearson correlation
+less suitable, or when the relationship is monotonic
+but not linear.
+</p>
+
+<p>
+Spearman correlation does not require normally distributed
+variables, but observations must still be independent
+and the relationship should be appropriately described
+as monotonic.
+</p>
+
+</div>
+</section>
+
+<!-- =========================
+     CORRELATION INTERPRETATION
+========================= -->
+
+<section class="card">
+
+<h2>Interpreting the Correlation Coefficient</h2>
+
+<p>
+Correlation produces a
+<strong>correlation coefficient</strong>
+that describes the direction and strength
+of the relationship between two variables.
+</p>
+
+<ul>
+
+<li>
+The correlation coefficient ranges from
+<strong>-1.00 to +1.00</strong>.
+</li>
+
+<li>
+The <strong>sign (+ or -)</strong> indicates
+the direction of the relationship.
+</li>
+
+<li>
+The <strong>absolute value</strong> indicates
+the strength of the relationship.
+</li>
+
+</ul>
+
+
+<h3>Direction of the Relationship</h3>
+
+<ul>
+
+<li>
+<strong>Positive correlation (+):</strong>
+As one variable increases, the other variable
+tends to <strong>increase</strong>.
+</li>
+
+<li>
+<strong>Negative correlation (-):</strong>
+As one variable increases, the other variable
+tends to <strong>decrease</strong>.
+</li>
+
+</ul>
+
+
+<h3>Strength of the Relationship</h3>
+
+<p>
+The absolute value of the correlation coefficient
+indicates how strong the relationship is.
+The following guidelines are useful for interpreting
+correlation coefficients in this course.
+</p>
+
+<table>
+
+<thead>
+
+<tr>
+<th scope="col">Absolute Correlation</th>
+<th scope="col">Interpretation</th>
+</tr>
+
+</thead>
+
+<tbody>
+
+<tr>
+<td>0.00–0.19</td>
+<td>Very weak relationship</td>
+</tr>
+
+<tr>
+<td>0.20–0.39</td>
+<td>Weak relationship</td>
+</tr>
+
+<tr>
+<td>0.40–0.59</td>
+<td>Moderate relationship</td>
+</tr>
+
+<tr>
+<td>0.60–0.79</td>
+<td>Strong relationship</td>
+</tr>
+
+<tr>
+<td>0.80–1.00</td>
+<td>Very strong relationship</td>
+</tr>
+
+</tbody>
+
+</table>
+
+<p>
+These are general interpretation guidelines.
+The practical importance of a correlation also
+depends on the research context.
+</p>
+
+
+<h3>Examples</h3>
+
+
+<p>
+<strong>r = +0.72</strong>
+</p>
+
+<p>
+This indicates a <strong>strong positive relationship</strong>.
+As one variable increases, the other variable
+tends to increase.
+</p>
+
+<hr>
+
+<p>
+<strong>r = -0.45</strong>
+</p>
+
+<p>
+This indicates a <strong>moderate negative relationship</strong>.
+As one variable increases, the other variable
+tends to decrease.
+</p>
+
+<hr>
+
+<p>
+<strong>r = +0.08</strong>
+</p>
+
+<p>
+This indicates a <strong>very weak positive relationship</strong>.
+There is little evidence of a linear relationship
+based on the size of this coefficient.
+</p>
+
+</div>
+
+</section>
+
+
+<!-- =========================
+     CORRELATION EFFECT SIZES
+========================= -->
+
+<section class="card">
+
+<h2>Correlation Effect Sizes</h2>
+
+<p>
+For both Pearson and Spearman correlations,
+the correlation coefficient itself serves
+as the <strong>effect size</strong>.
+</p>
+
+<table>
+
+<thead>
+
+<tr>
+<th scope="col">Statistical Test</th>
+<th scope="col">Effect Size</th>
+<th scope="col">Interpretation</th>
+</tr>
+
+</thead>
+
+<tbody>
+
+<tr>
+
+<td>Pearson Correlation</td>
+
+<td><strong><em>r</em></strong></td>
+
+<td>
+Measures the direction and strength
+of a linear relationship.
+</td>
+
+</tr>
+
+<tr>
+
+<td>Spearman Correlation</td>
+
+<td><strong><em>ρ</em> (rho)</strong></td>
+
+<td>
+Measures the direction and strength
+of a monotonic relationship based on ranks.
+</td>
+
+</tr>
+
+</tbody>
+
+</table>
+
+<div class="highlight">
+
+<strong>Remember:</strong>
+
+<p>
+For Pearson correlation, the effect size is
+<strong>r</strong>.
+</p>
+
+<p>
+For Spearman correlation, the effect size is
+<strong>rho (ρ)</strong>.
+</p>
+
+<p>
+Both coefficients range from -1.00 to +1.00,
+and both can be interpreted in terms of
+direction and strength.
+</p>
+
+</div>
+
+</section>
+
+
+<!-- =========================
+     CHI-SQUARE
+========================= -->
+
+<section class="card">
+
+<h2>Chi-Square Test of Independence</h2>
+
+<p>
+A <strong>Chi-Square Test of Independence</strong>
+allows you to determine whether there is
+an association between two categorical variables.
+</p>
+
+<p>
+Unlike Pearson and Spearman correlations,
+which examine relationships using numerical
+or ranked values, the Chi-Square Test of Independence
+examines the frequencies of observations
+across categories.
+</p>
+
+
+<h3>Research Questions &amp; Hypotheses</h3>
+
+<table>
+
+<thead>
+
+<tr>
+<th scope="col">Component</th>
+<th scope="col">General Structure</th>
+<th scope="col">Example</th>
+</tr>
+
+</thead>
+
+<tbody>
+
+<tr>
+
+<td><strong>Research Question</strong></td>
+
+<td>
+Is there an association between Variable 1 and Variable 2?
+</td>
+
+<td>
+Is there an association between gender and department?
+</td>
+
+</tr>
+
+<tr>
+
+<td><strong>Null Hypothesis</strong></td>
+
+<td>
+There is no association between Variable 1 and Variable 2.
+</td>
+
+<td>
+There is no association between gender and department.
+</td>
+
+</tr>
+
+<tr>
+
+<td><strong>Alternative Hypothesis</strong></td>
+
+<td>
+There is an association between Variable 1 and Variable 2.
+</td>
+
+<td>
+There is an association between gender and department.
+</td>
+
+</tr>
+
+</tbody>
+
+</table>
+
+</section>
+
+
+<!-- =========================
+     CHI-SQUARE ASSUMPTIONS
+========================= -->
+
+<section class="card">
+
+<h2>Chi-Square Test of Independence Assumptions</h2>
+
+<p>
+If you have two categorical variables, the
+<strong>Chi-Square Test of Independence</strong>
+is generally the default test for examining
+whether the variables are associated.
+</p>
+
+<p>
+However, your data must meet the assumptions
+listed below.
+</p>
+
+<p>
+If the expected frequency requirement is not met,
+you may need an alternative test, such as
+<strong>Fisher's Exact Test</strong>
+for a 2 × 2 table.
+</p>
+
+
+<ol>
+
+<li>
+
+<strong>Independence of Observations</strong>
+
+<p>
+Each participant should contribute to only
+one cell in the contingency table.
+</p>
+
+<p>
+<strong>How to check:</strong>
+Review the research design.
+</p>
+
+</li>
+
+
+<li>
+
+<strong>Variable Type</strong>
+
+<p>
+Both variables must be categorical.
+</p>
+
+<p>
+<strong>How to check:</strong>
+Examine the level of measurement and how
+the data are stored.
+</p>
+
+</li>
+
+
+<li>
+
+<strong>Expected Frequencies</strong>
+
+<p>
+The expected frequencies should satisfy
+the following guidelines:
+</p>
+
+<ol type="a">
+
+<li>
+No expected cell frequency should be below 1.
+</li>
+
+<li>
+At least 80% of expected cell frequencies
+should be 5 or greater.
+</li>
+
+</ol>
+
+<p>
+<strong>How to check:</strong>
+Examine the expected frequencies in
+the contingency table.
+</p>
+
+</li>
+
+
+<li>
+
+<strong>Mutually Exclusive Categories</strong>
+
+<p>
+Each participant must belong to only one
+category within each variable.
+</p>
+
+<p>
+<strong>How to check:</strong>
+Review how the categorical variables
+are coded.
+</p>
+
+</li>
+
+</ol>
+
+<div class="highlight">
+
+<strong>Important:</strong>
+
+<p>
+The Chi-Square Test of Independence compares
+observed frequencies with expected frequencies.
+</p>
+
+<p>
+Expected frequencies represent the counts
+we would anticipate if the two categorical
+variables were independent.
+</p>
+
+</div>
+
+</section>
+
+
+<!-- =========================
+     CRAMER'S V
+========================= -->
+
+<section class="card">
+
+<h2>Chi-Square Effect Size: Cramér's V</h2>
+
+<p>
+The Chi-Square Test of Independence tells us
+whether there is statistically significant
+evidence of an association between two
+categorical variables.
+</p>
+
+<p>
+However, the chi-square test statistic
+does not directly tell us how strong
+the association is.
+</p>
+
+<p>
+To describe the strength of the association,
+we use an effect size called
+<strong>Cramér's V</strong>.
+</p>
+
+
+<h3>Interpreting Cramér's V</h3>
+
+<ul>
+
+<li>
+Cramér's V ranges from <strong>0 to 1</strong>.
+</li>
+
+<li>
+A value of <strong>0</strong> indicates
+no observed association.
+</li>
+
+<li>
+Values closer to <strong>1</strong>
+indicate stronger associations.
+</li>
+
+<li>
+Cramér's V does not have a positive
+or negative direction.
+</li>
+
+</ul>
+
+<p>
+Unlike correlation coefficients, Cramér's V
+does not indicate whether a relationship
+is positive or negative.
+</p>
+
+<p>
+It only describes the
+<strong>strength of the association</strong>.
+</p>
+
+<div class="highlight">
+
+<strong>Remember:</strong>
+
+<p>
+The effect size for the
+<strong>Chi-Square Test of Independence</strong>
+is <strong>Cramér's V</strong>.
+</p>
+
+<p>
+The interpretation of its magnitude depends
+on the size of the contingency table
+and the research context.
+</p>
+
+</div>
+
+</section>
+
+
+
+</section>
+
+</main>
+
+</body>
+</html>
